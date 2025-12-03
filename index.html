@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>George's Jewelry - Where Every Piece Tells Your Story</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="George's Jewelry - New Brunswick's trusted destination for exquisite jewelry, custom engagement rings, and expert repair services for over 20 years.">
+  <meta name="keywords" content="jewelry store, engagement rings, jewelry repair, watch repair, New Brunswick NJ, custom jewelry, George's Jewelry">
+  <meta property="og:title" content="George's Jewelry - Where Every Piece Tells Your Story">
+  <meta property="og:description" content="Master craftsmen combining old-world techniques with modern design. Custom engagement rings, repairs, and timeless pieces in New Brunswick.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="#">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <style>
+    :root {
+      --bg-primary: #0a0a0b;
+      --bg-secondary: #111111;
+      --bg-tertiary: #1a1a1f;
+      --accent: #d4af37;
+      --accent-hover: #f4cf57;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --glass: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    /* Noise texture overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      z-index: 2;
+      pointer-events: none;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" /></filter><rect width="100%" height="100%" filter="url(%23noise)" /></svg>');
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 3;
+    }
+    
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 11, 0.9);
+      transition: all 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    
+    header.scrolled {
+      background: rgba(10, 10, 11, 0.98);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+    }
+    
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .logo:hover {
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+      z-index: 1002;
+    }
+    
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+    
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      padding: 100px 40px;
+      transition: right 0.3s ease;
+      z-index: 1001;
+    }
+    
+    .mobile-menu.active {
+      right: 0;
+    }
+    
+    .mobile-menu a {
+      display: block;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .mobile-menu a:hover {
+      color: var(--accent);
+      transform: translateX(10px);
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(10, 10, 11, 0.7), rgba(10, 10, 11, 0.9));
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+    }
+    
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero .tagline {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+    
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: var(--bg-primary);
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      font-size: 1rem;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-hover);
+      transition: left 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+    
+    .btn-primary:hover::before {
+      left: 0;
+    }
+    
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Sections */
+    section {
+      padding: 100px 0;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--accent);
+    }
+    
+    /* About Section */
+    .about {
+      background: var(--bg-secondary);
+    }
+    
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    .about-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    
+    .years-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 200px;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+    }
+    
+    .years-badge .number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    
+    .years-badge .text {
+      position: absolute;
+      bottom: 50px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .service-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+    }
+    
+    .service-card:hover::before {
+      opacity: 1;
+    }
+    
+    .service-number {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      background: var(--accent);
+      color: var(--bg-primary);
+      text-align: center;
+      line-height: 50px;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    
+    /* Portfolio Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+      background: var(--bg-tertiary);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(10, 10, 11, 0.8));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .photo-credits {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      background: var(--bg-secondary);
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    
+    .testimonial-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--accent);
+      opacity: 0.3;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    
+    .testimonial-author {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    /* Contact Section */
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    
+    .contact-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+    }
+    
+    .contact-item {
+      margin-bottom: 2rem;
+    }
+    
+    .contact-item strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .contact-item a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+    
+    /* Contact Form */
+    .contact-form {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+    }
+    
+    #formStatus {
+      padding: 1rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--bg-tertiary);
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    
+    .footer-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+      
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .years-badge {
+        margin: 0 auto;
+      }
+      
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">George's Jewelry</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1624613673129-d5ffef60eba8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxOXx8SmV3ZWxyeSUyMFN0b3JlJTIwcHJvZmVzc2lvbmFsfGVufDB8MHx8fDE3NjQ3MTUyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="George's Jewelry Store">
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="fade-in">George's Jewelry</h1>
+        <p class="tagline fade-in">Where Every Piece Tells Your Story</p>
+        <a href="#contact" class="btn-primary fade-in">
+          <span>Get Started</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title fade-in">About Us</h2>
+      <div class="about-content">
+        <div class="about-text fade-in-left">
+          <p>For over two decades, George's Jewelry has been New Brunswick's trusted destination for exquisite jewelry and personalized service. Our master craftsmen combine old-world techniques with modern design to create timeless pieces that celebrate life's most precious moments.</p>
+        </div>
+        <div class="years-badge fade-in-right">
+          <div class="number">20</div>
+          <div class="text">Years in Business</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title fade-in">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card scale-in">
+          <div class="service-number">1</div>
+          <h3>Custom Engagement Ring Design</h3>
+          <p>Create the perfect symbol of your love with our custom design service. We work closely with you to bring your vision to life.</p>
+        </div>
+        <div class="service-card scale-in">
+          <div class="service-number">2</div>
+          <h3>Professional Jewelry Repair</h3>
+          <p>Trust our expert craftsmen to restore your precious pieces to their original beauty with meticulous attention to detail.</p>
+        </div>
+        <div class="service-card scale-in">
+          <div class="service-number">3</div>
+          <h3>Watch Battery Replacement & Servicing</h3>
+          <p>Keep your timepieces running perfectly with our professional watch servicing and battery replacement.</p>
+        </div>
+        <div class="service-card scale-in">
+          <div class="service-number">4</div>
+          <h3>Pearl Restringing</h3>
+          <p>Preserve your pearl jewelry with our professional restringing service, ensuring they remain secure and beautiful.</p>
+        </div>
+        <div class="service-card scale-in">
+          <div class="service-number">5</div>
+          <h3>Jewelry Appraisals & Insurance Documentation</h3>
+          <p>Get accurate appraisals and documentation for insurance purposes from our certified professionals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Gallery -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <h2 class="section-title fade-in">Our Work</h2>
+      <div class="gallery">
+        <div class="gallery-item scale-in">
+          <img src="https://images.unsplash.com/photo-1764512680324-048f158cab2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwzN3x8SmV3ZWxyeSUyMFN0b3JlfGVufDB8MHx8fDE3NjQ3ODk3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry piece">
+          <div class="gallery-overlay">
+            <p>Exquisite Craftsmanship</p>
+          </div>
+        </div>
+        <div class="gallery-item scale-in">
+          <img src="https://images.unsplash.com/photo-1667013878745-e95d52596ab4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwzM3x8SmV3ZWxyeSUyMFN0b3JlfGVufDB8MHx8fDE3NjQ3ODk3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry piece">
+          <div class="gallery-overlay">
+            <p>Timeless Elegance</p>
+          </div>
+        </div>
+        <div class="gallery-item scale-in">
+          <img src="https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHw1MXx8SmV3ZWxyeSUyMFN0b3JlfGVufDB8MHx8fDE3NjQ3ODk3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry piece">
+          <div class="gallery-overlay">
+            <p>Modern Design</p>
+          </div>
+        </div>
+        <div class="gallery-item scale-in">
+          <img src="https://images.unsplash.com/photo-1759683730016-1c3c6e526cfb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwzNnx8SmV3ZWxyeSUyMFN0b3JlfGVufDB8MHx8fDE3NjQ3ODk3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry piece">
+          <div class="gallery-overlay">
+            <p>Custom Creations</p>
+          </div>
+        </div>
+        <div class="gallery-item scale-in">
+          <img src="https://images.unsplash.com/photo-1573227895118-8f8fa1172a09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHw0Mnx8SmV3ZWxyeSUyMFN0b3JlfGVufDB8MHx8fDE3NjQ3ODk3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry piece">
+          <div class="gallery-overlay">
+            <p>Perfect Details</p>
+          </div>
+        </div>
+        <div class="gallery-item scale-in">
+          <img src="https://images.unsplash.com/photo-1667013829921-b1c1719a0cfa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwzNHx8SmV3ZWxyeSUyMFN0b3JlfGVufDB8MHx8fDE3NjQ3ODk3NTF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry piece">
+          <div class="gallery-overlay">
+            <p>Luxury Collection</p>
+          </div>
+        </div>
+      </div>
+      <p class="photo-credits">
+        Photo credits: Huy Phan, sheilabox, Amin Hasani, Jadon Johnson, Kelly Sikkema, sheilabox
+      </p>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="section-title fade-in">What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">George helped design the perfect engagement ring for my fiancée. He listened to every detail and created something even more beautiful than I imagined. The craftsmanship is absolutely stunning!</p>
+          <p class="testimonial-author">- Sarah Mitchell</p>
+        </div>
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">Been coming here for years for watch repairs and cleaning. Quick turnaround, fair prices, and they treat my grandfather's vintage Rolex like it's their own. Wouldn't trust anyone else.</p>
+          <p class="testimonial-author">- Robert Chen</p>
+        </div>
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">George fixed my mother's broken necklace that three other jewelers said couldn't be repaired. He spent so much time making sure it was perfect. You can tell he truly cares about his work and customers.</p>
+          <p class="testimonial-author">- Maria Rodriguez</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title fade-in">Get In Touch</h2>
+      <div class="contact-content">
+        <div class="contact-info fade-in-left">
+          <h3>Contact Information</h3>
+          <div class="contact-item">
+            <strong>Phone</strong>
+            <a href="tel:6317108938">631-710-8938</a>
+          </div>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:ralph_farah_2001@hotmail.com">ralph_farah_2001@hotmail.com</a>
+          </div>
+          <div class="contact-item">
+            <strong>Address</strong>
+            <p>118 French St<br>New Brunswick, NJ 08901<br>USA</p>
+          </div>
+          <div class="contact-item">
+            <strong>Business Hours</strong>
+            <p>Monday - Friday: 10am - 6pm<br>Saturday: 10am - 4pm<br>Sunday: Closed</p>
+          </div>
+        </div>
+        <form class="contact-form fade-in-right" id="contactForm">
+          <input type="hidden" name="websiteId" value="c4c951e19c6fbeaf2fabd465f481ac8f">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" name="phone" placeholder="Your Phone">
+          </div>
+          <div class="form-group">
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <div id="formStatus" style="margin-top: 16px; display: none;"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2025 George's Jewelry. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when link clicked
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero animations
+    gsap.timeline()
+      .from('.hero h1', { y: 50, opacity: 0, duration: 1, ease: 'power3.out' })
+      .from('.hero .tagline', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+      .from('.hero .btn-primary', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5');
+
+    // Fade in animations
+    gsap.utils.toArray('.fade-in').forEach(element => {
+      gsap.from(element, {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%',
+          end: 'bottom 15%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+
+    // Fade in left animations
+    gsap.utils.toArray('.fade-in-left').forEach(element => {
+      gsap.from(element, {
+        x: -50,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%'
+        }
+      });
+    });
+
+    // Fade in right animations
+    gsap.utils.toArray('.fade-in-right').forEach(element => {
+      gsap.from(element, {
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%'
+        }
+      });
+    });
+
+    // Scale in animations
+    gsap.utils.toArray('.scale-in').forEach(element => {
+      gsap.from(element, {
+        scale: 0.9,
+        opacity: 0,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%'
+        }
+      });
+    });
+
+    // Service cards stagger animation
+    gsap.from('.service-card', {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: '.services-grid',
+        start: 'top 70%'
+      }
+    });
+
+    // Gallery items stagger animation
+    gsap.from('.gallery-item', {
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: '.gallery',
+        start: 'top 70%'
+      }
+    });
+
+    // Contact Form Submission
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      
+      const formData = {
+        websiteId: contactForm.querySelector('input[name="websiteId"]').value,
+        name: contactForm.querySelector('input[name="name"]').value,
+        email: contactForm.querySelector('input[name="email"]').value,
+        phone: contactForm.querySelector('input[name="phone"]').value,
+        message: contactForm.querySelector('textarea[name="message"]').value
+      };
+      
+      try {
+        const response = await fetch('https://no-website-finder.onrender.com/api/form-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        formStatus.style.display = 'block';
+        if (result.success) {
+          formStatus.style.color = '#22c55e';
+          formStatus.textContent = '✓ ' + result.message;
+          contactForm.reset();
+        } else {
+          formStatus.style.color = '#ef4444';
+          formStatus.textContent = '✗ ' + (result.error || 'Something went wrong');
+        }
+      } catch (error) {
+        formStatus.style.display = 'block';
+        formStatus.style.color = '#ef4444';
+        formStatus.textContent = '✗ Failed to send message. Please try again.';
+      }
+      
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    });
+
+    // Magnetic button effect
+    document.querySelectorAll('.btn-primary').forEach(button => {
+      button.addEventListener('mousemove', (e) => {
+        const rect = button.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        button.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+      });
+      
+      button.addEventListener('mouseleave', () => {
+        button.style.transform = 'translate(0, 0)';
+      });
+    });
+
+    // Parallax effect for hero background
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroBg = document.querySelector('.hero-bg img');
+      heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+    });
+  </script>
+</body>
+</html>
